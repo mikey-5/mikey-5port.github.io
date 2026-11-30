@@ -82,6 +82,8 @@
   .btn:hover { border-color: var(--text); }
   .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   .btn.primary:hover { filter: brightness(1.08); }
+  .btn.grey { background: var(--surface-2); border-color: var(--line); color: var(--text); }
+  .btn.grey:hover { border-color: var(--text); }
   .art { margin: 0; }
   .art img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
   .art figcaption { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 0.6rem; letter-spacing: 0.04em; }
@@ -138,7 +140,7 @@
   .frame { background: var(--surface-2); }
   .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
   .tiktok .slide { max-width: 340px; }
-  .tiktok .frame { height: 750px; }
+  .tiktok .frame { aspect-ratio: 9 / 16; }
   .insta .slide { max-width: 420px; }
   .insta .frame { height: 660px; }
   .tiktok figure, .insta figure { display: flex; flex-direction: column-reverse; }
@@ -265,7 +267,7 @@
         <div>
           <p class="tag">Outreach</p>
           <h4>Creator outreach for the launch</h4>
-          <p class="where">Circle Back Ltd · 2026</p>
+          <p class="where">Circle Back Ltd</p>
         </div>
         <div>
           <p>After the Steam release, a teammate and I contacted <strong>small Twitch streamers and YouTubers</strong>. I chose the creators myself by looking at the games on their channels and matching them to <strong>Curation's style</strong>. The outreach was a success, with creators playing the game on stream and on YouTube. As a thank you for the stream, I <strong>modelled a flower into the game</strong> based on the streamer's Twitch profile picture.</p>
@@ -277,7 +279,7 @@
         <div>
           <p class="tag">Pitch and research</p>
           <h4>Industry client pitch</h4>
-          <p class="where">Circle Back Ltd · University project</p>
+          <p class="where">Circle Back Ltd</p>
         </div>
         <div>
           <p>Curation began as a client project for Frontier Developments. I edited presentation videos in Premiere Pro, wrote pitch documents and carried out market research on competitor games and the audience before the pitch.</p>
@@ -289,7 +291,7 @@
         <div>
           <p class="tag">Events</p>
           <h4>Showcase stands</h4>
-          <p class="where">Circle Back Ltd · 2024 to 2025</p>
+          <p class="where">Circle Back Ltd</p>
         </div>
         <div>
           <p>I helped set up and staff the studio's stand at <strong>Barclays Game Frenzy 2024</strong>, <strong>MCM Comic-Con/EGX 2024</strong> and <strong>GDLX 2025</strong>. That meant getting attendees to play the game, talking to them about it and collecting their feedback.</p>
@@ -407,8 +409,8 @@
       <h2>Get in touch</h2>
       <div class="email" id="email">michael.w170603@gmail.com</div>
       <div class="actions">
-        <button class="btn primary" id="copy" type="button">Copy email</button>
-        <a href="https://linkedin.com/in/michaelhwilliams" target="_blank" rel="noopener" class="btn primary">LinkedIn</a>
+        <button class="btn grey" id="copy" type="button">Copy email</button>
+        <a href="https://linkedin.com/in/michaelhwilliams" target="_blank" rel="noopener" class="btn grey">LinkedIn</a>
       </div>
     </div>
   </section>
@@ -506,7 +508,7 @@
       return figure(img, p.caption);
     }
     slider('tiktok-slider', CONFIG.tiktoks, function (k, n) {
-      return figure(framed('https://www.tiktok.com/embed/v2/' + encodeURIComponent(k.id), 'TikTok: ' + (k.caption || 'Circle Back ' + (n + 1))), k.caption);
+      return figure(framed('https://www.tiktok.com/player/v1/' + encodeURIComponent(k.id) + '?rel=0', 'TikTok: ' + (k.caption || 'Circle Back ' + (n + 1))), k.caption);
     }, 'TikTok');
     slider('instagram-slider', CONFIG.instagramPosts, function (p, n) {
       return figure(framed('https://www.instagram.com/p/' + encodeURIComponent(p.id) + '/embed', 'Instagram post ' + (n + 1) + ' for Morden Hall Park'), p.caption);
