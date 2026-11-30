@@ -54,8 +54,9 @@
   /* top bar */
   header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
-  .logo { font-family: var(--mono); font-size: 13px; text-decoration: none; letter-spacing: 0.02em; }
-  .bar nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .logo { font-family: var(--mono); font-size: 13px; text-decoration: none; letter-spacing: 0.02em; white-space: nowrap; }
+  .bar nav { display: flex; align-items: center; gap: 1.5rem; }
+  .bar nav a, .bar nav button { white-space: nowrap; }
   .bar nav a { font-size: 13px; color: var(--muted); text-decoration: none; }
   .bar nav a:hover { color: var(--text); }
 
@@ -121,10 +122,10 @@
   .tiktoks iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .tiktoks figcaption, .shots figcaption { font-size: 13px; color: var(--muted); margin-top: 0.5rem; line-height: 1.5; }
   .shots figure { margin: 0; min-width: 0; }
-  .igposts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1rem; }
-  .igpost { min-width: 0; height: 560px; max-width: 100%; background: var(--surface-2); }
+  .igposts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 326px), 1fr)); gap: 1rem; margin: 0 0 1rem; }
+  .igpost { min-width: 0; width: 100%; max-width: 420px; height: 660px; background: var(--surface-2); }
   .igpost iframe { width: 100%; height: 100%; border: 0; display: block; }
-  @media (max-width: 860px) { .tiktoks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .igposts { grid-template-columns: minmax(0, 1fr); } .igpost { max-width: 420px; } }
+  @media (max-width: 860px) { .tiktoks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .tiktoks { grid-template-columns: minmax(0, 1fr); } }
 
   /* skills */
