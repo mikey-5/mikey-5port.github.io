@@ -88,14 +88,15 @@
 
   /* sections */
   section { padding: 4.5rem 0 0; }
-  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 0.6rem; text-wrap: balance; }
-  .sub { color: var(--muted); max-width: 40rem; margin: 0 0 2.5rem; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 1.75rem; text-wrap: balance; }
 
   /* work entries */
-  .work { border-top: 1px solid var(--line); }
+  .group + .group { margin-top: 3.5rem; }
+  .group-title { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin: 0; padding-top: 1rem; border-top: 3px solid var(--accent); }
+  .entry[hidden] { display: none; }
   .entry { display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr); gap: 2.5rem; padding: 2.25rem 0; border-bottom: 1px solid var(--line); }
   .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.5rem; }
-  .entry h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  .entry h4 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin: 0 0 0.5rem; }
   .where { font-size: 13px; color: var(--dim); margin: 0; }
   .entry p { margin: 0 0 0.9rem; color: var(--muted); }
   .entry p strong { color: var(--text); font-weight: 500; }
@@ -110,26 +111,28 @@
   .links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
   .links a { font-family: var(--mono); font-size: 12px; padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 2px; text-decoration: none; color: var(--text); }
   .links a:hover { border-color: var(--text); }
-  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1rem; }
-  .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
-
   /* embeds */
   .video { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--surface-2); margin: 0 0 1rem; }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .tiktoks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1rem; }
-  .tiktoks figure { margin: 0; min-width: 0; }
-  .tiktoks .vertical { position: relative; aspect-ratio: 9 / 16; max-width: 100%; background: var(--surface-2); }
-  .tiktoks iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .tiktoks figcaption, .shots figcaption { font-size: 13px; color: var(--muted); margin-top: 0.5rem; line-height: 1.5; }
-  .shots figure { margin: 0; min-width: 0; }
-  .igposts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 326px), 1fr)); gap: 1rem; margin: 0 0 1rem; }
-  .igpost { min-width: 0; width: 100%; max-width: 420px; height: 660px; background: var(--surface-2); }
-  .igpost iframe { width: 100%; height: 100%; border: 0; display: block; }
-  @media (max-width: 860px) { .tiktoks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 520px) { .tiktoks { grid-template-columns: minmax(0, 1fr); } }
 
-  /* skills */
-  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  /* sliders: one item at a time with arrows */
+  .slider { margin: 0 0 1rem; }
+  .slider-nav { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 0 0 0.75rem; }
+  .arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; }
+  .arrow:hover { border-color: var(--text); }
+  .count { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 4.5rem; text-align: center; }
+  .slide { width: 100%; margin: 0 auto; }
+  .slide figure { margin: 0; }
+  .slide figcaption { font-size: 13px; color: var(--muted); margin-top: 0.5rem; line-height: 1.5; text-align: center; }
+  .frame { background: var(--surface-2); }
+  .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .tiktok .slide { max-width: 340px; }
+  .tiktok .frame { height: 750px; }
+  .insta .slide { max-width: 420px; }
+  .insta .frame { height: 660px; }
+  .photo .slide img { display: block; max-width: 100%; max-height: 640px; width: auto; height: auto; margin: 0 auto; border: 1px solid var(--line); }
+
+  /* skills */  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
   .skills h3 { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.9rem; }
   .skills ul { list-style: none; padding: 0; margin: 0; }
   .skills li { padding: 0.4rem 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
@@ -158,7 +161,6 @@
     section { padding-top: 3.25rem; }
   }
   @media (max-width: 520px) {
-    .shots { grid-template-columns: minmax(0, 1fr); }
     .bar nav { gap: 0.9rem; }
     .bar nav a:nth-child(n+2) { display: none; }
     .contact-box { padding: 2rem 1.25rem; }
@@ -210,14 +212,16 @@
 
   <section id="work">
     <h2>Selected work</h2>
-    <p class="sub">Most of it comes from promoting Curation, plus social content for the café at Morden Hall Park. Each entry says what I did.</p>
 
     <div class="work">
+
+      <div class="group">
+      <h3 class="group-title">Curation</h3>
 
       <article class="entry">
         <div>
           <p class="tag">Video</p>
-          <h3>Curation trailer</h3>
+          <h4>Curation trailer</h4>
           <p class="where">Circle Back Ltd</p>
         </div>
         <div>
@@ -234,12 +238,12 @@
       <article class="entry">
         <div>
           <p class="tag">Short-form</p>
-          <h3>TikTok content for the Steam release</h3>
+          <h4>TikTok content for the Steam release</h4>
           <p class="where">Circle Back Ltd</p>
         </div>
         <div>
           <p>I created TikTok content and promotional material for Curation around its Steam release.</p>
-          <div class="tiktoks" id="tiktok-grid" hidden></div>
+          <div class="slider tiktok" id="tiktok-slider" hidden></div>
           <ul class="chips" aria-label="Tools"><li>TikTok</li><li>DaVinci Resolve</li><li>Canva</li></ul>
         </div>
       </article>
@@ -247,7 +251,7 @@
       <article class="entry">
         <div>
           <p class="tag">Outreach</p>
-          <h3>Creator outreach for the launch</h3>
+          <h4>Creator outreach for the launch</h4>
           <p class="where">Circle Back Ltd · 2026</p>
         </div>
         <div>
@@ -263,33 +267,8 @@
 
       <article class="entry">
         <div>
-          <p class="tag">Social</p>
-          <h3>Instagram for the café</h3>
-          <p class="where">Morden Hall Park (National Trust) · Summer 2026</p>
-        </div>
-        <div>
-          <p>My main role is on the café team. I was asked to make social content alongside it, so I planned and created Instagram photo and video posts promoting new food and drink products, working to the social media manager's publishing schedule and around upcoming events.</p>
-          <div class="igposts" id="instagram-posts" hidden></div>
-          <div class="shots" id="instagram-shots" hidden></div>
-          <ul class="chips" aria-label="Tools"><li>Instagram</li><li>Canva</li><li>DaVinci Resolve</li></ul>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div>
-          <p class="tag">Events</p>
-          <h3>Showcase stands</h3>
-          <p class="where">Circle Back Ltd · 2024 to 2025</p>
-        </div>
-        <div>
-          <p>I helped set up and staff the studio's stand at <strong>Barclays Game Frenzy 2024</strong>, <strong>MCM Comic-Con/EGX 2024</strong> and <strong>GDLX 2025</strong>. That meant getting attendees to play the game, talking to them about it and collecting their feedback.</p>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div>
           <p class="tag">Pitch and research</p>
-          <h3>Industry client pitch</h3>
+          <h4>Industry client pitch</h4>
           <p class="where">Circle Back Ltd · University project</p>
         </div>
         <div>
@@ -300,23 +279,67 @@
 
       <article class="entry">
         <div>
+          <p class="tag">Events</p>
+          <h4>Showcase stands</h4>
+          <p class="where">Circle Back Ltd · 2024 to 2025</p>
+        </div>
+        <div>
+          <p>I helped set up and staff the studio's stand at <strong>Barclays Game Frenzy 2024</strong>, <strong>MCM Comic-Con/EGX 2024</strong> and <strong>GDLX 2025</strong>. That meant getting attendees to play the game, talking to them about it and collecting their feedback.</p>
+        </div>
+      </article>
+      </div>
+
+      <div class="group">
+      <h3 class="group-title">National Trust</h3>
+
+      <article class="entry">
+        <div>
+          <p class="tag">Social</p>
+          <h4>Instagram for the café</h4>
+          <p class="where">Morden Hall Park (National Trust) · Summer 2026</p>
+        </div>
+        <div>
+          <p>My main role is on the café team. I was asked to make social content alongside it, so I planned and created Instagram photo and video posts promoting new food and drink products, working to the social media manager's publishing schedule and around upcoming events.</p>
+          <div class="slider insta" id="instagram-slider" hidden></div>
+          <ul class="chips" aria-label="Tools"><li>Instagram</li><li>Canva</li><li>DaVinci Resolve</li></ul>
+        </div>
+      </article>
+      </div>
+
+      <div class="group">
+      <h3 class="group-title">Personal work</h3>
+
+      <article class="entry">
+        <div>
           <p class="tag">Photography</p>
-          <h3>Photoshoot and travel photos</h3>
+          <h4>Model photoshoot</h4>
           <p class="where">2026</p>
         </div>
         <div>
-          <p>I shot a credited photoshoot for a friend's Instagram and gave the images a light edit in Photoshop. I also photograph while travelling, including a trip across America on digital and phone cameras.</p>
-          <div class="shots" id="photo-shots" hidden></div>
-          <ul class="chips" aria-label="Tools"><li>Photoshop</li><li>Digital camera</li><li>Phone camera</li></ul>
+          <p>I shot a credited photoshoot for a friend's Instagram and gave the images a light edit in Photoshop.</p>
+          <div class="slider photo" id="shoot-slider" hidden></div>
+          <ul class="chips" aria-label="Tools"><li>Photoshop</li></ul>
         </div>
       </article>
+
+      <article class="entry" id="america-entry" hidden>
+        <div>
+          <p class="tag">Photography</p>
+          <h4>America trip</h4>
+        </div>
+        <div>
+          <p>Photos from a trip across America, taken on digital and phone cameras.</p>
+          <div class="slider photo" id="america-slider" hidden></div>
+          <ul class="chips" aria-label="Tools"><li>Digital camera</li><li>Phone camera</li></ul>
+        </div>
+      </article>
+      </div>
 
     </div>
   </section>
 
   <section id="skills">
     <h2>Skills</h2>
-    <p class="sub">What I use, and what sits behind the content.</p>
     <div class="skills">
       <div>
         <h3>Content</h3>
@@ -352,7 +375,6 @@
 
   <section id="background">
     <h2>Background</h2>
-    <p class="sub">Where the work above happened.</p>
     <div class="timeline">
       <div class="row">
         <div class="when">Sep 2023 to present</div>
@@ -387,7 +409,6 @@
 
   <footer>
     <span>Michael Williams · London, UK</span>
-    <span>Portfolio, 2026</span>
   </footer>
 
 </div>
@@ -396,7 +417,7 @@
   /* ============ FILL THESE IN, then reload. Anything left empty stays hidden. ============
      trailerYouTubeId: the part after v= in the YouTube link (youtube.com/watch?v=THIS)
      tiktoks: id is the long number at the end of the TikTok link (tiktok.com/@name/video/THIS)
-     instagram: save screenshots in this folder and put the filename in src
+     shootPhotos / americaPhotos: save images in the photos folder, e.g. src: 'photos/shoot-1.jpg'
      outreach: links to the streamer's VOD and the YouTuber's video */
   var CONFIG = {
     trailerYouTubeId: 'hSqJ5bKRKmE',
@@ -406,11 +427,11 @@
       { id: '7482746371628420374', caption: '' }
     ],
     instagramPosts: ['Db8-LwKlG41', 'DcDTVekAUrm', 'DalVDMtNfR5'],
-    instagram: [
-      /* { src: 'mhp1.jpg', alt: 'Describe the post', caption: 'Short description' }, */
+    shootPhotos: [
+      /* { src: 'photos/shoot-1.jpg', alt: 'Describe the photo', caption: '' }, */
     ],
-    photos: [
-      /* { src: 'usa1.jpg', alt: 'Describe the photo', caption: 'Where it was taken' }, */
+    americaPhotos: [
+      /* { src: 'photos/usa-1.jpg', alt: 'Describe the photo', caption: 'Where it was taken' }, */
     ],
     outreach: [
       /* { label: 'Streamer VOD', url: 'https://...' }, */
@@ -430,41 +451,59 @@
       t.appendChild(iframe('https://www.youtube-nocookie.com/embed/' + encodeURIComponent(CONFIG.trailerYouTubeId), 'Curation trailer'));
       show(t);
     }
-    if (CONFIG.tiktoks.length) {
-      var g = document.getElementById('tiktok-grid');
-      CONFIG.tiktoks.forEach(function (k) {
-        var fig = document.createElement('figure');
-        var box = document.createElement('div'); box.className = 'vertical';
-        box.appendChild(iframe('https://www.tiktok.com/embed/v2/' + encodeURIComponent(k.id), 'TikTok: ' + (k.caption || 'Circle Back')));
-        fig.appendChild(box);
-        if (k.caption) { var c = document.createElement('figcaption'); c.textContent = k.caption; fig.appendChild(c); }
-        g.appendChild(fig);
-      });
-      show(g);
+    function slider(id, items, buildSlide, label) {
+      var el = document.getElementById(id);
+      if (!el || !items || !items.length) return;
+      var i = 0;
+      var stage = document.createElement('div'); stage.className = 'slide';
+      var count = document.createElement('span'); count.className = 'count'; count.setAttribute('aria-live', 'polite');
+      function render() {
+        /* only the current item exists, so moving on also stops the last video */
+        stage.textContent = '';
+        stage.appendChild(buildSlide(items[i], i));
+        count.textContent = (i + 1) + ' of ' + items.length;
+      }
+      function arrow(symbol, name, step) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'arrow'; b.textContent = symbol; b.setAttribute('aria-label', name + ' ' + label);
+        b.addEventListener('click', function () { i = (i + step + items.length) % items.length; render(); });
+        return b;
+      }
+      if (items.length > 1) {
+        var nav = document.createElement('div'); nav.className = 'slider-nav';
+        nav.appendChild(arrow('\u2190', 'Previous', -1));
+        nav.appendChild(count);
+        nav.appendChild(arrow('\u2192', 'Next', 1));
+        el.appendChild(nav);
+      }
+      el.appendChild(stage);
+      render();
+      show(el);
     }
-    function shots(list, id) {
-      if (!list.length) return;
-      var s = document.getElementById(id);
-      list.forEach(function (p) {
-        var fig = document.createElement('figure');
-        var img = document.createElement('img'); img.src = p.src; img.alt = p.alt || ''; img.loading = 'lazy';
-        fig.appendChild(img);
-        if (p.caption) { var c = document.createElement('figcaption'); c.textContent = p.caption; fig.appendChild(c); }
-        s.appendChild(fig);
-      });
-      show(s);
+    function figure(child, caption) {
+      var fig = document.createElement('figure');
+      fig.appendChild(child);
+      if (caption) { var c = document.createElement('figcaption'); c.textContent = caption; fig.appendChild(c); }
+      return fig;
     }
-    if (CONFIG.instagramPosts && CONFIG.instagramPosts.length) {
-      var ip = document.getElementById('instagram-posts');
-      CONFIG.instagramPosts.forEach(function (code) {
-        var box = document.createElement('div'); box.className = 'igpost';
-        box.appendChild(iframe('https://www.instagram.com/p/' + encodeURIComponent(code) + '/embed', 'Instagram post for Morden Hall Park'));
-        ip.appendChild(box);
-      });
-      show(ip);
+    function framed(src, title) {
+      var box = document.createElement('div'); box.className = 'frame';
+      box.appendChild(iframe(src, title));
+      return box;
     }
-    shots(CONFIG.instagram, 'instagram-shots');
-    shots(CONFIG.photos, 'photo-shots');
+    function photo(p) {
+      var img = document.createElement('img'); img.src = p.src; img.alt = p.alt || '';
+      return figure(img, p.caption);
+    }
+    slider('tiktok-slider', CONFIG.tiktoks, function (k, n) {
+      return figure(framed('https://www.tiktok.com/embed/v2/' + encodeURIComponent(k.id), 'TikTok: ' + (k.caption || 'Circle Back ' + (n + 1))), k.caption);
+    }, 'TikTok');
+    slider('instagram-slider', CONFIG.instagramPosts, function (code, n) {
+      return figure(framed('https://www.instagram.com/p/' + encodeURIComponent(code) + '/embed', 'Instagram post ' + (n + 1) + ' for Morden Hall Park'));
+    }, 'Instagram post');
+    slider('shoot-slider', CONFIG.shootPhotos, photo, 'photo');
+    slider('america-slider', CONFIG.americaPhotos, photo, 'photo');
+    if (CONFIG.americaPhotos.length) show(document.getElementById('america-entry'));
     if (CONFIG.outreach.length) {
       var o = document.getElementById('outreach-links');
       CONFIG.outreach.forEach(function (l) {
