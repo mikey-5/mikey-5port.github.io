@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Williams Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Layout: single column, wide hero with key art, then a ruled list of work entries (format on the left, detail on the right). */
+  :root {
+    --bg: #f4f2ee;
+    --surface: #eceae5;
+    --surface-2: #e2dfd8;
+    --text: #1a1a18;
+    --muted: #55554f;
+    --dim: #8a8a82;
+    --line: rgba(0,0,0,0.12);
+    --accent: #3a6e28;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(58,110,40,0.1);
+    --display: 'DM Serif Display', Georgia, serif;
+    --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151714; --surface: #1d201b; --surface-2: #272b24; --text: #ecebe5; --muted: #b0b0a6; --dim: #7d7f75;
+      --line: rgba(255,255,255,0.14); --accent: #93c873; --accent-ink: #11140f; --accent-soft: rgba(147,200,115,0.12);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151714; --surface: #1d201b; --surface-2: #272b24; --text: #ecebe5; --muted: #b0b0a6; --dim: #7d7f75;
+    --line: rgba(255,255,255,0.14); --accent: #93c873; --accent-ink: #11140f; --accent-soft: rgba(147,200,115,0.12);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--body); font-weight: 300; font-size: 16px; line-height: 1.7;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+  /* top bar */
+  header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+  .logo { font-family: var(--mono); font-size: 13px; text-decoration: none; letter-spacing: 0.02em; }
+  .bar nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .bar nav a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .bar nav a:hover { color: var(--text); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding: 4rem 0 4.5rem; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 1.25rem; }
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 1.25rem; text-wrap: balance; }
+  .lead { font-size: 1.08rem; color: var(--muted); max-width: 34rem; margin: 0 0 2rem; }
+  .lead strong { color: var(--text); font-weight: 500; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .btn { font-family: var(--mono); font-size: 13px; padding: 0.75rem 1.35rem; border-radius: 2px; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: transparent; cursor: pointer; display: inline-block; }
+  .btn:hover { border-color: var(--text); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .art { margin: 0; }
+  .art img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .art figcaption { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 0.6rem; letter-spacing: 0.04em; }
+
+  /* achievements */
+  .ach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .ach li { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--accent); }
+  .ach .year { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--accent); }
+  .ach b { font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+  .ach span:last-child { font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+  /* theme toggle */
+  .theme { font-family: var(--mono); font-size: 12px; padding: 0.3rem 0.85rem; border: 1px solid var(--line); border-radius: 20px; background: transparent; color: var(--text); cursor: pointer; }
+  .theme:hover { border-color: var(--text); }
+
+  /* sections */
+  section { padding: 4.5rem 0 0; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 0.6rem; text-wrap: balance; }
+  .sub { color: var(--muted); max-width: 40rem; margin: 0 0 2.5rem; }
+
+  /* work entries */
+  .work { border-top: 1px solid var(--line); }
+  .entry { display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr); gap: 2.5rem; padding: 2.25rem 0; border-bottom: 1px solid var(--line); }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.5rem; }
+  .entry h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  .where { font-size: 13px; color: var(--dim); margin: 0; }
+  .entry p { margin: 0 0 0.9rem; color: var(--muted); }
+  .entry p strong { color: var(--text); font-weight: 500; }
+  .entry ul { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .entry li { position: relative; padding: 0.35rem 0 0.35rem 1.25rem; color: var(--muted); }
+  .entry li::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: 7px; height: 1px; background: var(--accent); }
+  .entry li strong { color: var(--text); font-weight: 500; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; padding: 0; list-style: none; }
+  .chips li { font-family: var(--mono); font-size: 12px; padding: 3px 12px; border-radius: 20px; background: var(--surface-2); color: var(--text); }
+  .chips li::before { display: none; }
+  .chips li { padding-left: 12px; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+  .links a { font-family: var(--mono); font-size: 12px; padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 2px; text-decoration: none; color: var(--text); }
+  .links a:hover { border-color: var(--text); }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1rem; }
+  .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+
+  /* embeds */
+  .video { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--surface-2); margin: 0 0 1rem; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .tiktoks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1rem; }
+  .tiktoks figure { margin: 0; min-width: 0; }
+  .tiktoks .vertical { position: relative; aspect-ratio: 9 / 16; max-width: 100%; background: var(--surface-2); }
+  .tiktoks iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .tiktoks figcaption, .shots figcaption { font-size: 13px; color: var(--muted); margin-top: 0.5rem; line-height: 1.5; }
+  .shots figure { margin: 0; min-width: 0; }
+  .igposts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1rem; }
+  .igpost { min-width: 0; height: 560px; max-width: 100%; background: var(--surface-2); }
+  .igpost iframe { width: 100%; height: 100%; border: 0; display: block; }
+  @media (max-width: 860px) { .tiktoks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .igposts { grid-template-columns: minmax(0, 1fr); } .igpost { max-width: 420px; } }
+  @media (max-width: 520px) { .tiktoks { grid-template-columns: minmax(0, 1fr); } }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .skills h3 { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.9rem; }
+  .skills ul { list-style: none; padding: 0; margin: 0; }
+  .skills li { padding: 0.4rem 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  .skills li:last-child { border-bottom: 0; }
+
+  /* background timeline */
+  .timeline { border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr); gap: 2.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  .when { font-family: var(--mono); font-size: 12px; color: var(--dim); letter-spacing: 0.04em; }
+  .row h3 { font-size: 1.05rem; font-weight: 500; margin: 0 0 0.2rem; }
+  .row p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* contact */
+  .contact { padding: 4.5rem 0; }
+  .contact-box { background: var(--surface); border: 1px solid var(--line); padding: 3rem 2rem; text-align: center; }
+  .contact-box h2 { margin-bottom: 1.5rem; }
+  .email { font-family: var(--mono); font-size: 15px; margin-bottom: 1.25rem; overflow-wrap: anywhere; user-select: all; }
+  .contact-box .actions { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; font-family: var(--mono); font-size: 11px; color: var(--dim); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 2.5rem 0 3rem; }
+    .ach { grid-template-columns: minmax(0, 1fr); }
+    .entry, .row { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+    .skills { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    section { padding-top: 3.25rem; }
+  }
+  @media (max-width: 520px) {
+    .shots { grid-template-columns: minmax(0, 1fr); }
+    .bar nav { gap: 0.9rem; }
+    .bar nav a:nth-child(n+2) { display: none; }
+    .contact-box { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="bar">
+    <a href="#top" class="logo">Michael Williams</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" id="theme" type="button" aria-pressed="false">Dark mode</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Social media · Content · Marketing · London</p>
+        <h1>Michael Williams</h1>
+        <p class="lead">Hi, I'm Michael. I studied Computer Games Technology at the University of Portsmouth and graduated with a First. With friends from my course I started Circle Back Ltd, and our game <strong>Curation</strong> won TIGA Best Student Game 2024 before releasing on Steam in February 2026. Along the way I found the part I enjoy most is the marketing side: cutting trailers, making short videos and getting the game in front of players. Now I want to do that full time in social media, content and marketing.</p>
+        <div class="actions">
+          <a href="#work" class="btn primary">See the work</a>
+          <a href="https://linkedin.com/in/michaelhwilliams" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+          <a href="#contact" class="btn">Get in touch</a>
+        </div>
+      </div>
+      <figure class="art">
+        <img src="Curation1.jpg" alt="Curation key art: the game title on a wooden sign above a top-down view of a museum in a forest" width="460" height="215">
+        <figcaption>Curation · Circle Back Ltd · Released on Steam, February 2026</figcaption>
+      </figure>
+    </div>
+
+    <section id="achievements" aria-labelledby="ach-h">
+      <h2 id="ach-h">Achievements</h2>
+      <ul class="ach">
+        <li><span class="year">2024</span><b>TIGA Best Student Game</b><span>Curation, the game I co-founded Circle Back Ltd to make, won the award in 2024.</span></li>
+        <li><span class="year">2024</span><b>First Class Honours</b><span>BSc (Hons) Computer Games Technology, University of Portsmouth.</span></li>
+        <li><span class="year">2026</span><b>Released on Steam</b><span>Curation launched in February 2026 with a free demo, backed by video, TikTok and creator outreach.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <section id="work">
+    <h2>Selected work</h2>
+    <p class="sub">Most of it comes from promoting Curation, plus social content for the café at Morden Hall Park. Each entry says what I did.</p>
+
+    <div class="work">
+
+      <article class="entry">
+        <div>
+          <p class="tag">Video</p>
+          <h3>Curation trailer</h3>
+          <p class="where">Circle Back Ltd</p>
+        </div>
+        <div>
+          <p>I edited the trailer for Curation, a museum management sim. It is used on the game's Steam page and posted on YouTube.</p>
+          <div class="video" id="trailer-embed" hidden></div>
+          <ul class="chips" aria-label="Tools"><li>DaVinci Resolve</li></ul>
+          <div class="links">
+            <a href="https://store.steampowered.com/app/3323650/Curation/" target="_blank" rel="noopener">Curation on Steam</a>
+            <a href="https://www.youtube.com/@CircleBackGames" target="_blank" rel="noopener">Circle Back on YouTube</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div>
+          <p class="tag">Short-form</p>
+          <h3>TikTok content for the Steam release</h3>
+          <p class="where">Circle Back Ltd</p>
+        </div>
+        <div>
+          <p>I created TikTok content and promotional material for Curation around its Steam release.</p>
+          <div class="tiktoks" id="tiktok-grid" hidden></div>
+          <ul class="chips" aria-label="Tools"><li>TikTok</li><li>DaVinci Resolve</li><li>Canva</li></ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div>
+          <p class="tag">Outreach</p>
+          <h3>Creator outreach for the launch</h3>
+          <p class="where">Circle Back Ltd · 2026</p>
+        </div>
+        <div>
+          <ul>
+            <li>With a teammate, contacted <strong>small Twitch streamers and YouTubers</strong> after the Steam release.</li>
+            <li>Chose the creators myself by looking at the games on their channels and matching them to <strong>Curation's style</strong>.</li>
+            <li>One streamer streamed the game. As a thank you, I <strong>modelled a flower into the game</strong> based on their Twitch profile picture.</li>
+            <li>One YouTuber played it and made a video.</li>
+          </ul>
+          <div class="links" id="outreach-links" hidden></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div>
+          <p class="tag">Social</p>
+          <h3>Instagram for the café</h3>
+          <p class="where">Morden Hall Park (National Trust) · Summer 2026</p>
+        </div>
+        <div>
+          <p>My main role is on the café team. I was asked to make social content alongside it, so I planned and created Instagram photo and video posts promoting new food and drink products, working to the social media manager's publishing schedule and around upcoming events.</p>
+          <div class="igposts" id="instagram-posts" hidden></div>
+          <div class="shots" id="instagram-shots" hidden></div>
+          <ul class="chips" aria-label="Tools"><li>Instagram</li><li>Canva</li><li>DaVinci Resolve</li></ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div>
+          <p class="tag">Events</p>
+          <h3>Showcase stands</h3>
+          <p class="where">Circle Back Ltd · 2024 to 2025</p>
+        </div>
+        <div>
+          <p>I helped set up and staff the studio's stand at <strong>Barclays Game Frenzy 2024</strong>, <strong>MCM Comic-Con/EGX 2024</strong> and <strong>GDLX 2025</strong>. That meant getting attendees to play the game, talking to them about it and collecting their feedback.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div>
+          <p class="tag">Pitch and research</p>
+          <h3>Industry client pitch</h3>
+          <p class="where">Circle Back Ltd · University project</p>
+        </div>
+        <div>
+          <p>Curation began as a client project for Frontier Developments. I edited presentation videos in Premiere Pro, wrote pitch documents and carried out market research on competitor games and the audience before the pitch.</p>
+          <ul class="chips" aria-label="Tools"><li>Premiere Pro</li><li>Microsoft 365</li><li>Excel</li></ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div>
+          <p class="tag">Photography</p>
+          <h3>Photoshoot and travel photos</h3>
+          <p class="where">2026</p>
+        </div>
+        <div>
+          <p>I shot a credited photoshoot for a friend's Instagram and gave the images a light edit in Photoshop. I also photograph while travelling, including a trip across America on digital and phone cameras.</p>
+          <div class="shots" id="photo-shots" hidden></div>
+          <ul class="chips" aria-label="Tools"><li>Photoshop</li><li>Digital camera</li><li>Phone camera</li></ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="sub">What I use, and what sits behind the content.</p>
+    <div class="skills">
+      <div>
+        <h3>Content</h3>
+        <ul>
+          <li>Short-form video for TikTok and Instagram</li>
+          <li>Trailer and video editing</li>
+          <li>Social graphics and storyboards</li>
+          <li>Photography and light retouching</li>
+          <li>Comfortable on camera</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Audience</h3>
+        <ul>
+          <li>Creator outreach, matched to the audience</li>
+          <li>Live events and face-to-face feedback</li>
+          <li>Customer service in a busy public setting</li>
+          <li>Follows Twitch and YouTube creators closely</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li>DaVinci Resolve, Premiere Pro</li>
+          <li>Canva, Photoshop</li>
+          <li>Jira, Confluence, Trello</li>
+          <li>Excel, Google Sheets, Microsoft 365</li>
+          <li>Blender and Substance Painter for 3D</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="background">
+    <h2>Background</h2>
+    <p class="sub">Where the work above happened.</p>
+    <div class="timeline">
+      <div class="row">
+        <div class="when">Sep 2023 to present</div>
+        <div><h3>Co-founder, Director and 3D Artist, Circle Back Ltd</h3><p>Helped take Curation from a university project to a Steam release within a small team, and tracked tasks and progress in Jira and Confluence.</p></div>
+      </div>
+      <div class="row">
+        <div class="when">June 2025 to present</div>
+        <div><h3>Food and Beverage Team Member, Morden Hall Park (National Trust)</h3><p>First point of contact for customers, plus Instagram content for the café.</p></div>
+      </div>
+      <div class="row">
+        <div class="when">Oct 2024</div>
+        <div><h3>Volunteer, BFI London Film Festival</h3><p>Looked after guests at red carpet screenings and set up promotional displays. Also worked as a gameplay tester with Player Research.</p></div>
+      </div>
+      <div class="row">
+        <div class="when">2021 to 2024</div>
+        <div><h3>BSc (Hons) Computer Games Technology, First Class</h3><p>University of Portsmouth. First in my family to go to university.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="contact-box">
+      <h2>Get in touch</h2>
+      <div class="email" id="email">michael.w170603@gmail.com</div>
+      <div class="actions">
+        <button class="btn primary" id="copy" type="button">Copy email</button>
+        <a href="mailto:michael.w170603@gmail.com" class="btn">Open in mail app</a>
+        <a href="https://linkedin.com/in/michaelhwilliams" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Michael Williams · London, UK</span>
+    <span>Portfolio, 2026</span>
+  </footer>
+
+</div>
+
+<script>
+  /* ============ FILL THESE IN, then reload. Anything left empty stays hidden. ============
+     trailerYouTubeId: the part after v= in the YouTube link (youtube.com/watch?v=THIS)
+     tiktoks: id is the long number at the end of the TikTok link (tiktok.com/@name/video/THIS)
+     instagram: save screenshots in this folder and put the filename in src
+     outreach: links to the streamer's VOD and the YouTuber's video */
+  var CONFIG = {
+    trailerYouTubeId: 'hSqJ5bKRKmE',
+    tiktoks: [
+      { id: '7478387703768272150', caption: '' },
+      { id: '7478025871970864386', caption: '' },
+      { id: '7482746371628420374', caption: '' }
+    ],
+    instagramPosts: ['Db8-LwKlG41', 'DcDTVekAUrm', 'DalVDMtNfR5'],
+    instagram: [
+      /* { src: 'mhp1.jpg', alt: 'Describe the post', caption: 'Short description' }, */
+    ],
+    photos: [
+      /* { src: 'usa1.jpg', alt: 'Describe the photo', caption: 'Where it was taken' }, */
+    ],
+    outreach: [
+      /* { label: 'Streamer VOD', url: 'https://...' }, */
+    ]
+  };
+
+  (function () {
+    function show(el) { el.hidden = false; }
+    function iframe(src, title) {
+      var f = document.createElement('iframe');
+      f.src = src; f.title = title; f.loading = 'lazy'; f.allowFullscreen = true;
+      f.allow = 'fullscreen; encrypted-media; picture-in-picture';
+      return f;
+    }
+    if (CONFIG.trailerYouTubeId) {
+      var t = document.getElementById('trailer-embed');
+      t.appendChild(iframe('https://www.youtube-nocookie.com/embed/' + encodeURIComponent(CONFIG.trailerYouTubeId), 'Curation trailer'));
+      show(t);
+    }
+    if (CONFIG.tiktoks.length) {
+      var g = document.getElementById('tiktok-grid');
+      CONFIG.tiktoks.forEach(function (k) {
+        var fig = document.createElement('figure');
+        var box = document.createElement('div'); box.className = 'vertical';
+        box.appendChild(iframe('https://www.tiktok.com/embed/v2/' + encodeURIComponent(k.id), 'TikTok: ' + (k.caption || 'Circle Back')));
+        fig.appendChild(box);
+        if (k.caption) { var c = document.createElement('figcaption'); c.textContent = k.caption; fig.appendChild(c); }
+        g.appendChild(fig);
+      });
+      show(g);
+    }
+    function shots(list, id) {
+      if (!list.length) return;
+      var s = document.getElementById(id);
+      list.forEach(function (p) {
+        var fig = document.createElement('figure');
+        var img = document.createElement('img'); img.src = p.src; img.alt = p.alt || ''; img.loading = 'lazy';
+        fig.appendChild(img);
+        if (p.caption) { var c = document.createElement('figcaption'); c.textContent = p.caption; fig.appendChild(c); }
+        s.appendChild(fig);
+      });
+      show(s);
+    }
+    if (CONFIG.instagramPosts && CONFIG.instagramPosts.length) {
+      var ip = document.getElementById('instagram-posts');
+      CONFIG.instagramPosts.forEach(function (code) {
+        var box = document.createElement('div'); box.className = 'igpost';
+        box.appendChild(iframe('https://www.instagram.com/p/' + encodeURIComponent(code) + '/embed', 'Instagram post for Morden Hall Park'));
+        ip.appendChild(box);
+      });
+      show(ip);
+    }
+    shots(CONFIG.instagram, 'instagram-shots');
+    shots(CONFIG.photos, 'photo-shots');
+    if (CONFIG.outreach.length) {
+      var o = document.getElementById('outreach-links');
+      CONFIG.outreach.forEach(function (l) {
+        var a = document.createElement('a'); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l.label;
+        o.appendChild(a);
+      });
+      show(o);
+    }
+  })();
+
+  (function () {
+    var root = document.documentElement, tbtn = document.getElementById('theme');
+    function current() {
+      var t = root.getAttribute('data-theme');
+      if (t) return t;
+      return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function paint() {
+      var dark = current() === 'dark';
+      tbtn.textContent = dark ? 'Light mode' : 'Dark mode';
+      tbtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    try { var saved = localStorage.getItem('mw-theme'); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) {}
+    tbtn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('mw-theme', next); } catch (e) {}
+      paint();
+    });
+    paint();
+  })();
+
+  (function () {
+    var btn = document.getElementById('copy');
+    var addr = document.getElementById('email');
+    function select() {
+      var r = document.createRange(); r.selectNodeContents(addr);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    btn.addEventListener('click', function () {
+      var text = addr.textContent.trim();
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); };
+      try {
+        navigator.clipboard.writeText(text).then(done, select);
+      } catch (e) { select(); }
+    });
+  })();
+</script>
+</body>
+</html>
