@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Michael Williams Portfolio</title>
+<meta name="description" content="Social media, content and marketing portfolio: trailer editing, TikTok and Instagram content, and creator outreach.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mikey-5.github.io/mikey-5port.github.io/social.html">
+<meta property="og:title" content="Michael Williams Portfolio">
+<meta property="og:description" content="Social media, content and marketing portfolio: trailer editing, TikTok and Instagram content, and creator outreach.">
+<meta property="og:image" content="https://mikey-5.github.io/mikey-5port.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michael Williams, social media, content and marketing, with a screenshot of the game Curation">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -130,6 +141,8 @@
   .tiktok .frame { height: 750px; }
   .insta .slide { max-width: 420px; }
   .insta .frame { height: 660px; }
+  .tiktok figure, .insta figure { display: flex; flex-direction: column-reverse; }
+  .tiktok figcaption, .insta figcaption { margin: 0 0 0.5rem; }
   .photo .slide img { display: block; max-width: 100%; max-height: 640px; width: auto; height: auto; margin: 0 auto; border: 1px solid var(--line); }
 
   /* skills */  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
@@ -362,7 +375,6 @@
           <li>Canva, Photoshop</li>
           <li>Jira, Confluence, Trello</li>
           <li>Excel, Google Sheets, Microsoft 365</li>
-          <li>Blender and Substance Painter for 3D</li>
         </ul>
       </div>
     </div>
@@ -416,11 +428,15 @@
   var CONFIG = {
     trailerYouTubeId: 'hSqJ5bKRKmE',
     tiktoks: [
-      { id: '7478387703768272150', caption: '' },
-      { id: '7478025871970864386', caption: '' },
-      { id: '7482746371628420374', caption: '' }
+      { id: '7478387703768272150', caption: 'Filmed and edited by me' },
+      { id: '7478025871970864386', caption: 'Filmed and edited by me' },
+      { id: '7482746371628420374', caption: 'Filmed and edited by me' }
     ],
-    instagramPosts: ['Db8-LwKlG41', 'DcDTVekAUrm', 'DalVDMtNfR5'],
+    instagramPosts: [
+      { id: 'Db8-LwKlG41', caption: 'Shot and edited by me' },
+      { id: 'DcDTVekAUrm', caption: 'Shot and edited by me' },
+      { id: 'DalVDMtNfR5', caption: 'Shot and edited by me' }
+    ],
     shootPhotos: [
       /* { src: 'photos/shoot-1.jpg', alt: 'Describe the photo', caption: '' }, */
     ],
@@ -492,8 +508,8 @@
     slider('tiktok-slider', CONFIG.tiktoks, function (k, n) {
       return figure(framed('https://www.tiktok.com/embed/v2/' + encodeURIComponent(k.id), 'TikTok: ' + (k.caption || 'Circle Back ' + (n + 1))), k.caption);
     }, 'TikTok');
-    slider('instagram-slider', CONFIG.instagramPosts, function (code, n) {
-      return figure(framed('https://www.instagram.com/p/' + encodeURIComponent(code) + '/embed', 'Instagram post ' + (n + 1) + ' for Morden Hall Park'));
+    slider('instagram-slider', CONFIG.instagramPosts, function (p, n) {
+      return figure(framed('https://www.instagram.com/p/' + encodeURIComponent(p.id) + '/embed', 'Instagram post ' + (n + 1) + ' for Morden Hall Park'), p.caption);
     }, 'Instagram post');
     slider('shoot-slider', CONFIG.shootPhotos, photo, 'photo');
     slider('america-slider', CONFIG.americaPhotos, photo, 'photo');
